@@ -1,0 +1,23 @@
+{
+  "name": "synthetics-as-code",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright browser checks and JSON-driven API checks, deployed with the monitoring CLI",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test:local": "playwright test",
+    "test": "checkly test --record",
+    "deploy": "checkly deploy",
+    "typecheck": "tsc --noEmit",
+    "check:secrets": "bash scripts/check-secrets.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@types/node": "24.19.4",
+    "checkly": "10.5.0",
+    "dotenv": "17.3.1",
+    "typescript": "5.9.3"
+  }
+}
