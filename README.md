@@ -120,6 +120,7 @@ This repo uses Playwright 1.58.2, the same version as Checkly's `2026.04` runtim
 | A new test isn't showing up | The file isn't in `src/playwright/` or doesn't end in `.spec.ts` | Move or rename it, then `npm run deploy` |
 | `npx checkly` says it needs a newer Node.js | Your Node.js is older than 22.13 | Install Node.js 22.13 or newer, then run the command again |
 | `npm install` reports 4 moderate vulnerabilities | They're in the Checkly CLI's own dependencies, which run only on your machine when you test or deploy | Nothing. Skip `npm audit fix --force`, which can install breaking versions |
+| Your Products page has no search box in some browsers | The box sits inside a section with the id `advertisement`, which an ad blocker can hide | Nothing for your checks: they run in a clean browser, so they still find it. Some of your visitors may not see search, though |
 
 ## Commands
 

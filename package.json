@@ -17,7 +17,6 @@
     "@playwright/test": "1.58.2",
     "@types/node": "24.19.4",
     "checkly": "10.5.0",
-    "dotenv": "17.3.1",
     "typescript": "5.9.3"
   }
 }
