@@ -7,6 +7,19 @@ Your Playwright tests and your API checks, defined in this repo and deployed to 
 | **Playwright checks** | Every Playwright test in `src/playwright/` (your 2 tests today) | Every 10 minutes, from the US and the EU at the same time | Email to raccoon@checklyhq.com |
 | **API checks** | One check per user in `src/data/users.json` (3 today) | Every 5 minutes, the US and the EU taking turns | Email to raccoon@checklyhq.com |
 
+## Contents
+
+- [Get started](#get-started)
+- [How it's organized](#how-its-organized)
+- [Add a new Playwright check](#add-a-new-playwright-check)
+- [Add or change an API check](#add-or-change-an-api-check)
+- [Alerts](#alerts)
+- [Your API token](#your-api-token)
+- [Why your two tests weren't passing](#why-your-two-tests-werent-passing)
+- [Run the Playwright tests on your machine](#run-the-playwright-tests-on-your-machine)
+- [Good to know](#good-to-know)
+- [Commands](#commands)
+
 ## Get started
 
 You need Node.js 22.13 or newer (`node -v` shows yours). The Checkly CLI won't start on older versions. Clone this repo, then run these from its folder:
