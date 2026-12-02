@@ -17,7 +17,11 @@ test('add a product to the cart and reach signup from checkout', async ({ page }
 
   await page.goto('https://www.automationexercise.com/')
 
+  // The shop's buttons only work after the page's own scripts run: cart.js wires up Add to cart, and a
+  // script at the bottom of the cart page wires up Proceed To Checkout. The buttons show before that,
+  // so a click can land on a button that does nothing yet. Waiting for the page to load closes that gap.
   await page.getByRole('link', { name: 'Products' }).click()
+  await page.waitForLoadState('load')
   await expect(page.getByPlaceholder('Search Product')).toBeVisible()
 
   await page.locator('div.productinfo a[data-product-id="1"]').click()
@@ -25,6 +29,7 @@ test('add a product to the cart and reach signup from checkout', async ({ page }
 
   await page.getByRole('button', { name: 'Continue Shopping' }).click()
   await page.getByRole('link', { name: 'Cart' }).click()
+  await page.waitForLoadState('load')
   await page.getByText('Proceed To Checkout').click()
   await page.getByRole('link', { name: 'Register / Login' }).click()
 
